@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="CA Technology vous souhaite un joyeux Noël et une belle année 2027, depuis Togbin-Daho, Cotonou." />
+<link rel="icon" href="data:," />
+<title>Vœux CA Technology — Joyeux Noël &amp; Bonne année 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --night:#0b1226;
+    --night-2:#101a38;
+    --ink:#f6f1e3;
+    --ink-soft:#cfd6ea;
+    --gold:#e9b949;
+    --gold-soft:#f5d67b;
+    --blue:#2f7fd0;
+    --card:rgba(255,255,255,.06);
+    --line:rgba(233,185,73,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 50% -8%, rgba(47,127,208,.28), transparent 62%),
+      radial-gradient(800px 420px at 88% 22%, rgba(233,185,73,.13), transparent 60%),
+      radial-gradient(700px 500px at 8% 70%, rgba(233,185,73,.08), transparent 60%),
+      linear-gradient(180deg,var(--night-2) 0%,var(--night) 46%,#070d1f 100%);
+    min-height:100svh;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  a{color:var(--gold-soft)}
+
+  #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .stars i{position:absolute;border-radius:50%;background:#fff;opacity:.55;animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.18}50%{opacity:.85}}
+
+  /* Guirlande de lumières */
+  .lights{position:relative;z-index:3;height:54px;pointer-events:none}
+  .lights svg{width:100%;height:100%;display:block}
+  .bulb{animation:glow 2.6s ease-in-out infinite}
+  @keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+
+  main{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:0 20px 56px}
+
+  /* ---------- Scène 1 : le cadeau ---------- */
+  .hero{min-height:calc(100svh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 0 34px}
+  .logo-plate{
+    background:#fff;border-radius:18px;padding:12px 20px 8px;
+    box-shadow:0 14px 38px rgba(0,0,0,.45),0 0 0 1px rgba(233,185,73,.45);
+  }
+  .logo-plate img{display:block;width:min(190px,52vw);height:auto}
+  .kicker{margin:26px 0 0;font-size:.82rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+  h1{
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;
+    font-size:clamp(1.85rem,7.2vw,2.9rem);line-height:1.16;margin:12px 0 0;text-wrap:balance;
+  }
+  h1 .name{color:var(--gold-soft);white-space:nowrap}
+  .hero-sub{margin:14px auto 0;max-width:30rem;color:var(--ink-soft);font-size:1.02rem;line-height:1.55}
+
+  .gift-wrap{margin-top:34px;position:relative}
+  .gift-halo{
+    position:absolute;inset:-46px -60px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(233,185,73,.34),transparent 72%);
+    animation:pulse 2.8s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes pulse{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+  .gift{
+    position:relative;width:196px;height:196px;border:0;background:none;padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .gift:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:18px}
+  .gift-inner{position:absolute;inset:0;animation:wiggle 3.2s ease-in-out infinite;transform-origin:50% 88%}
+  @keyframes wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-2.4deg)}92%{transform:rotate(2.4deg)}95%{transform:rotate(-1.4deg)}98%{transform:rotate(1deg)}}
+  .gift-box{
+    position:absolute;left:18px;right:18px;bottom:8px;height:118px;border-radius:10px;
+    background:linear-gradient(160deg,#1d4e89 0%,#12325e 58%,#0d2547 100%);
+    box-shadow:inset 0 -18px 28px rgba(0,0,0,.4),0 22px 34px rgba(0,0,0,.5);
+    overflow:hidden;
+  }
+  .gift-box::before{ /* ruban vertical */
+    content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#c9932b,var(--gold-soft) 45%,#c9932b);
+  }
+  .gift-box::after{ /* pois dorés discrets */
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(245,214,123,.5) 2.2px,transparent 2.6px);
+    background-size:34px 34px;background-position:6px 10px;opacity:.5;
+  }
+  .gift-lid{
+    position:absolute;left:6px;right:6px;bottom:118px;height:40px;border-radius:9px;z-index:2;
+    background:linear-gradient(160deg,#27619f,#173f6e 70%);
+    box-shadow:0 8px 16px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.22);
+    transition:transform .9s cubic-bezier(.22,1.4,.36,1),opacity .7s ease;
+  }
+  .gift-lid::before{
+    content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#c9932b,var(--gold-soft) 45%,#c9932b);
+  }
+  .bow{position:absolute;left:50%;bottom:150px;width:96px;height:44px;transform:translateX(-50%);z-index:3;transition:transform .9s cubic-bezier(.22,1.4,.36,1),opacity .6s ease}
+  .bow i{position:absolute;top:4px;width:46px;height:34px;border:9px solid var(--gold);border-radius:50%}
+  .bow i:first-child{left:0;transform:rotate(-24deg)}
+  .bow i:last-child{right:0;transform:rotate(24deg)}
+  .bow b{position:absolute;left:50%;top:16px;width:18px;height:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe9a8,var(--gold) 68%)}
+  .gift-glow{
+    position:absolute;left:50%;bottom:104px;width:130px;height:56px;transform:translateX(-50%) scale(.4);
+    background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(233,185,73,.35) 55%,transparent 75%);
+    opacity:0;transition:all .8s ease;pointer-events:none;z-index:1;
+  }
+  .gift.open .gift-inner{animation:none}
+  .gift.open .gift-lid{transform:translate(96px,-128px) rotate(38deg);opacity:0}
+  .gift.open .bow{transform:translate(calc(-50% + 96px),-150px) rotate(50deg);opacity:0}
+  .gift.open .gift-glow{opacity:1;transform:translateX(-50%) scale(1.5)}
+  .gift-shadow{width:170px;height:20px;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+
+  .open-btn{
+    margin-top:26px;border:0;border-radius:999px;padding:15px 34px;
+    font-size:1.06rem;font-weight:800;color:#241a02;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    box-shadow:0 12px 28px rgba(233,185,73,.35),inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .open-btn:active{transform:translateY(1px)}
+  .tap-hint{margin:12px 0 0;color:var(--ink-soft);font-size:.92rem}
+  .personalize-link{
+    display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:6px 10px;
+    color:var(--ink-soft);font-size:.9rem;text-decoration:underline;text-underline-offset:4px;
+  }
+
+  /* ---------- Scène 2 : la carte ---------- */
+  .card-scene{display:none}
+  .card-scene.shown{display:block;animation:rise .9s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:34px 26px;margin-top:26px;backdrop-filter:blur(4px);
+    box-shadow:0 24px 50px rgba(0,0,0,.35);
+  }
+  .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold-soft);line-height:1.15;margin:0}
+  .noel .script{font-size:clamp(2.7rem,11vw,3.9rem);text-align:center}
+  .ornament{display:flex;align-items:center;gap:12px;margin:20px auto 4px;max-width:280px;color:var(--gold)}
+  .ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+  .ornament::after{background:linear-gradient(90deg,var(--line),transparent)}
+  .panel p{font-size:1.05rem;line-height:1.68;color:var(--ink);margin:16px 0 0}
+  .panel p.soft{color:var(--ink-soft)}
+  .panel p:first-of-type{margin-top:18px}
+  .noel{text-align:left}
+  .noel .from{text-align:center;color:var(--ink-soft);font-size:.95rem;margin-top:6px}
+
+  .annee{text-align:center}
+  .annee .script{font-size:clamp(2.5rem,10vw,3.6rem)}
+  .annee .year{
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;
+    font-size:clamp(3.4rem,16vw,5.4rem);line-height:1.05;margin:2px 0 0;
+    background:linear-gradient(180deg,#fff3cf,var(--gold) 72%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .count-label{margin:22px 0 0;color:var(--ink-soft);font-size:.95rem}
+  .countdown{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .count-cell{
+    min-width:72px;padding:12px 8px 10px;border-radius:16px;
+    background:rgba(7,13,31,.55);border:1px solid var(--line);
+  }
+  .count-cell b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.9rem;line-height:1;color:#fff}
+  .count-cell span{display:block;margin-top:6px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+  .count-done{display:none;margin-top:18px;font-size:1.12rem;font-weight:800;color:var(--gold-soft)}
+
+  /* ---------- Signature & actions ---------- */
+  .signature{text-align:center;padding:36px 10px 6px}
+  .signature .logo-plate{display:inline-block}
+  .signature .logo-plate img{width:min(210px,58vw)}
+  .slogan{margin:18px 0 0;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+  .slogan-2{margin:6px 0 0;color:var(--ink-soft);font-style:italic}
+  .place{margin:14px 0 0;color:var(--ink-soft);font-size:.96rem;line-height:1.6}
+  .actions{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+  .wa-btn{
+    display:inline-flex;align-items:center;gap:11px;text-decoration:none;
+    background:linear-gradient(180deg,#2fbf71,#1e9e57);color:#fff;font-weight:800;font-size:1.04rem;
+    padding:15px 28px;border-radius:999px;box-shadow:0 14px 30px rgba(30,158,87,.35);
+    min-height:52px;text-align:center;
+  }
+  .wa-btn svg{flex:none}
+  .replay-btn{
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);
+    border-radius:999px;padding:12px 26px;font-weight:700;
+  }
+
+  /* ---------- Personnalisation ---------- */
+  .personalize{margin-top:44px;border:1px dashed rgba(207,214,234,.4);border-radius:20px;padding:22px}
+  .personalize h2{font-size:1.02rem;margin:0;font-family:"Playfair Display",Georgia,serif;letter-spacing:.01em}
+  .personalize p{color:var(--ink-soft);font-size:.93rem;line-height:1.55;margin:10px 0 0}
+  .personalize label{display:block;margin-top:16px;font-weight:700;font-size:.92rem}
+  .row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .row input{
+    flex:1 1 180px;min-height:48px;border-radius:12px;border:1px solid rgba(207,214,234,.45);
+    background:rgba(7,13,31,.6);color:#fff;padding:12px 14px;font-size:1rem;
+  }
+  .row input::placeholder{color:#8b96b5}
+  .mini-btn{
+    border:0;border-radius:12px;padding:12px 20px;font-weight:800;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a02;
+  }
+  .ghost-btn{
+    border:1px solid var(--line);border-radius:12px;padding:12px 20px;font-weight:700;
+    background:rgba(255,255,255,.05);color:var(--ink);
+  }
+  .suffix-box{
+    display:none;margin-top:16px;background:rgba(7,13,31,.65);border:1px solid var(--line);
+    border-radius:14px;padding:16px;
+  }
+  .suffix-box.shown{display:block}
+  .suffix-box code{
+    display:block;font-size:1.06rem;color:var(--gold-soft);word-break:break-all;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .suffix-box p{margin-top:10px}
+  .copied{color:#7fe3ae;font-weight:800;font-size:.92rem;min-height:1.2em;margin-top:10px}
+  .base-fallback{display:none;margin-top:18px;border-top:1px solid rgba(207,214,234,.25);padding-top:6px}
+  .base-fallback.shown{display:block}
+  .base-fallback p{font-size:.86rem}
+
+  /* Silhouette Cotonou : palmiers et toits, en bas de page */
+  .skyline{position:relative;z-index:2;margin-top:48px;pointer-events:none}
+  .skyline svg{display:block;width:100%;height:auto}
+  .skyline-caption{
+    text-align:center;color:var(--ink-soft);font-size:.9rem;margin:14px 20px 0;position:relative;z-index:2;
+  }
+
+  @media (max-width:420px){
+    .panel{padding:28px 20px}
+    .count-cell{min-width:64px}
+    .count-cell b{font-size:1.6rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .gift-inner,.gift-halo,.stars i,.bulb{animation:none}
+    .card-scene.shown{animation:none}
+    .gift-lid,.bow,.gift-glow{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="lights" aria-hidden="true">
+  <svg viewBox="0 0 1200 54" preserveAspectRatio="none">
+    <path d="M0,4 Q150,44 300,10 T600,10 T900,10 T1200,6" fill="none" stroke="rgba(207,214,234,.35)" stroke-width="1.6"/>
+    <g id="bulbs"></g>
+  </svg>
+</div>
+
+<main>
+  <!-- Scène 1 : le cadeau fermé -->
+  <section class="hero" id="hero">
+    <div class="logo-plate">
+      <img src="logo.webp" alt="Logo CA Technology" />
+    </div>
+    <p class="kicker">Noël à Cotonou</p>
+    <h1 id="greeting">CA Technology vous a préparé un cadeau</h1>
+    <p class="hero-sub">Un petit présent de fin d’année, préparé avec le cœur à Togbin-Daho, pour vous remercier de votre confiance.</p>
+
+    <div class="gift-wrap">
+      <div class="gift-halo" aria-hidden="true"></div>
+      <button class="gift" id="gift" type="button" aria-label="Ouvrir le cadeau">
+        <span class="gift-inner">
+          <span class="gift-glow" aria-hidden="true"></span>
+          <span class="gift-box" aria-hidden="true"></span>
+          <span class="gift-lid" aria-hidden="true"></span>
+          <span class="bow" aria-hidden="true"><i></i><i></i><b></b></span>
+        </span>
+      </button>
+      <div class="gift-shadow" aria-hidden="true"></div>
+    </div>
+
+    <button class="open-btn" id="openBtn" type="button">Ouvrir mon cadeau</button>
+    <p class="tap-hint">Appuyez sur le cadeau pour le déballer</p>
+    <a class="personalize-link" href="#personnaliser">Personnaliser pour un contact</a>
+  </section>
+
+  <!-- Scène 2 : la carte -->
+  <div class="card-scene" id="cardScene">
+    <section class="panel noel" aria-label="Vœux de Noël">
+      <h2 class="script">Joyeux Noël</h2>
+      <p class="from" id="noelFrom">de la part de toute l’équipe CA Technology</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p>En cette fin d’année 2026, nous tenions à vous dire <strong>merci</strong>. Merci à nos clients et à nos partenaires pour votre confiance, vos visites, vos appels et vos messages tout au long de l’année. C’est grâce à vous que CA Technology continue d’avancer, ici à Togbin-Daho, à Cotonou.</p>
+      <p>Que ce Noël vous apporte la paix du cœur, la santé, la joie en famille et de beaux moments partagés avec ceux que vous aimez — sous les lumières de fête de notre belle ville.</p>
+      <p class="soft">Prenez soin de vous et des vôtres. Nous vous souhaitons de très belles fêtes de fin d’année.</p>
+    </section>
+
+    <section class="panel annee" aria-label="Vœux de Nouvel An">
+      <h2 class="script">Bonne année</h2>
+      <p class="year">2027</p>
+      <p>Que 2027 soit pour vous une année de réussite : des projets qui aboutissent, des portes qui s’ouvrent, la santé pour en profiter et la paix dans vos foyers. Nous serons heureux de continuer à vous accompagner dans vos besoins informatiques, avec le même sérieux et la même proximité.</p>
+      <p class="count-label" id="countLabel">Plus que quelques instants avant la nouvelle année, heure de Cotonou :</p>
+      <div class="countdown" id="countdown" role="timer" aria-label="Compte à rebours jusqu’au 1er janvier 2027">
+        <div class="count-cell"><b id="cdDays">–</b><span>Jours</span></div>
+        <div class="count-cell"><b id="cdHours">–</b><span>Heures</span></div>
+        <div class="count-cell"><b id="cdMins">–</b><span>Minutes</span></div>
+        <div class="count-cell"><b id="cdSecs">–</b><span>Secondes</span></div>
+      </div>
+      <p class="count-done" id="countDone">Nous y sommes : très belle année 2027 à vous et à votre famille&nbsp;!</p>
+    </section>
+
+    <section class="signature" aria-label="Signature CA Technology">
+      <div class="logo-plate">
+        <img src="logo.webp" alt="Logo CA Technology" />
+      </div>
+      <p class="slogan">Technologie • Qualité • Confiance</p>
+      <p class="slogan-2">« Votre technologie, notre expertise »</p>
+      <p class="place">CA Technology — Togbin-Daho, Cotonou - Bénin<br />Christian ADIKPETO, fondateur</p>
+      <div class="actions">
+        <a class="wa-btn" id="waBtn" href="https://wa.me/2290167463864" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.81.82-3-.2-.31a8.08 8.08 0 0 1-1.24-4.31c0-4.47 3.64-8.1 8.12-8.1 4.47 0 8.1 3.63 8.1 8.1 0 4.48-3.63 8.12-8.1 8.12zm4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.01-.37.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.65 4.2 3.71.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+          Répondre à CA Technology sur WhatsApp
+        </a>
+        <button class="replay-btn" id="replayBtn" type="button">Revoir le cadeau</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Personnalisation du lien -->
+  <section class="personalize" id="personnaliser" aria-label="Personnaliser pour un contact">
+    <h2>Personnaliser pour un contact</h2>
+    <p>Écrivez le prénom de la personne : le lien personnalisé complet se génère automatiquement, prêt à copier ou à partager. La page s’ouvrira avec son prénom, comme un cadeau préparé spécialement pour elle.</p>
+    <label for="nameInput">Prénom du contact</label>
+    <div class="row">
+      <input id="nameInput" type="text" maxlength="40" placeholder="Ex. : Awa" autocomplete="off" />
+      <button class="mini-btn" id="genBtn" type="button">Générer le lien</button>
+      <button class="ghost-btn" id="previewBtn" type="button">Voir l’aperçu</button>
+    </div>
+    <div class="suffix-box" id="suffixBox">
+      <code id="suffixText"></code>
+      <p id="suffixHelp"></p>
+      <div class="row">
+        <button class="mini-btn" id="copyBtn" type="button">Copier le lien</button>
+        <button class="ghost-btn" id="shareBtn" type="button">Partager</button>
+        <button class="ghost-btn" id="copyMsgBtn" type="button">Copier un message prêt à envoyer</button>
+      </div>
+      <p class="copied" id="copiedMsg" role="status"></p>
+    </div>
+    <div class="base-fallback" id="baseFallback">
+      <p>L’adresse actuelle de cette page ne semble pas partageable telle quelle. Collez ici le lien public de la page, et le lien personnalisé sera construit à partir de celui-ci.</p>
+      <label for="baseInput">Lien public de la page</label>
+      <div class="row">
+        <input id="baseInput" type="url" inputmode="url" placeholder="Collez ici le lien que vous partagez" autocomplete="off" />
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="skyline" aria-hidden="true">
+  <svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice">
+    <g fill="#050a1a">
+      <rect x="0" y="128" width="150" height="62"/>
+      <path d="M-10 130 L75 96 L160 130 Z"/>
+      <rect x="170" y="142" width="120" height="48"/>
+      <path d="M160 144 L230 114 L300 144 Z"/>
+      <rect x="880" y="136" width="140" height="54"/>
+      <path d="M868 138 L950 104 L1032 138 Z"/>
+      <rect x="1040" y="124" width="170" height="66"/>
+      <path d="M1030 126 L1125 92 L1220 126 Z"/>
+      <rect x="430" y="150" width="340" height="40"/>
+      <path d="M418 152 L600 118 L782 152 Z"/>
+    </g>
+    <g fill="#f5d67b" opacity=".9">
+      <rect x="42" y="146" width="14" height="16" rx="2"/>
+      <rect x="92" y="146" width="14" height="16" rx="2" opacity=".55"/>
+      <rect x="212" y="156" width="12" height="14" rx="2"/>
+      <rect x="926" y="150" width="13" height="15" rx="2"/>
+      <rect x="1096" y="142" width="14" height="16" rx="2"/>
+      <rect x="1148" y="142" width="14" height="16" rx="2" opacity=".55"/>
+      <rect x="540" y="160" width="13" height="15" rx="2"/>
+      <rect x="648" y="160" width="13" height="15" rx="2" opacity=".6"/>
+    </g>
+    <!-- Palmiers -->
+    <g stroke="#050a1a" stroke-width="9" fill="none" stroke-linecap="round">
+      <path d="M352 190 C348 140 344 108 330 78"/>
+      <path d="M838 190 C842 138 848 106 864 76"/>
+    </g>
+    <g stroke="#050a1a" stroke-width="7" fill="none" stroke-linecap="round">
+      <path d="M330 78 C306 58 282 52 258 60"/>
+      <path d="M330 78 C318 50 300 36 278 32"/>
+      <path d="M330 78 C336 48 352 32 374 28"/>
+      <path d="M330 78 C354 60 378 56 400 64"/>
+      <path d="M864 76 C840 56 816 50 792 58"/>
+      <path d="M864 76 C852 48 834 34 812 30"/>
+      <path d="M864 76 C870 46 886 30 908 26"/>
+      <path d="M864 76 C888 58 912 54 934 62"/>
+    </g>
+    <!-- Guirlandes entre les toits -->
+    <path d="M150 118 Q300 152 430 140" fill="none" stroke="rgba(245,214,123,.5)" stroke-width="1.6"/>
+    <path d="M770 140 Q830 156 880 126" fill="none" stroke="rgba(245,214,123,.5)" stroke-width="1.6"/>
+    <g>
+      <circle cx="210" cy="132" r="4" fill="#e9b949"/><circle cx="270" cy="140" r="4" fill="#e2574c"/>
+      <circle cx="330" cy="142" r="4" fill="#57c785"/><circle cx="385" cy="141" r="4" fill="#5aa7e8"/>
+      <circle cx="806" cy="147" r="4" fill="#e2574c"/><circle cx="842" cy="141" r="4" fill="#e9b949"/>
+    </g>
+  </svg>
+</div>
+<p class="skyline-caption">De Togbin-Daho à toute la ville de Cotonou, joyeuses fêtes de fin d’année.</p>
+<div style="height:26px"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Prénom personnalisé (?pour=Prénom) ---------- */
+  function cleanName(raw){
+    if(!raw) return "";
+    var s = String(raw).replace(/[<>"'`\\\/]/g," ").replace(/\s+/g," ").trim();
+    if(s.length > 40) s = s.slice(0,40).trim();
+    return s;
+  }
+  var params = new URLSearchParams(window.location.search);
+  var firstName = cleanName(params.get("pour") || params.get("prenom") || params.get("nom") || "");
+
+  var greeting = document.getElementById("greeting");
+  var noelFrom = document.getElementById("noelFrom");
+  function applyName(name){
+    greeting.textContent = "";
+    greeting.appendChild(document.createTextNode("CA Technology vous a préparé un cadeau"));
+    if(name){
+      greeting.appendChild(document.createTextNode(", "));
+      var span = document.createElement("span");
+      span.className = "name";
+      span.textContent = name;
+      greeting.appendChild(span);
+      noelFrom.textContent = "pour " + name + ", de la part de toute l’équipe CA Technology";
+    } else {
+      noelFrom.textContent = "de la part de toute l’équipe CA Technology";
+    }
+    document.title = name
+      ? "Un cadeau pour " + name + " — Vœux CA Technology"
+      : "Vœux CA Technology — Joyeux Noël & Bonne année 2027";
+  }
+  applyName(firstName);
+
+  /* ---------- Étoiles ---------- */
+  var starsBox = document.getElementById("stars");
+  for(var i=0;i<70;i++){
+    var st = document.createElement("i");
+    var size = (Math.random()*2+1).toFixed(1);
+    st.style.width = size+"px"; st.style.height = size+"px";
+    st.style.left = (Math.random()*100)+"%";
+    st.style.top = (Math.random()*72)+"%";
+    st.style.animationDelay = (Math.random()*3.4)+"s";
+    starsBox.appendChild(st);
+  }
+
+  /* ---------- Ampoules de la guirlande ---------- */
+  var bulbs = document.getElementById("bulbs");
+  var colors = ["#f5d67b","#e2574c","#57c785","#5aa7e8","#f5d67b","#e9b949"];
+  var NS = "http://www.w3.org/2000/svg";
+  for(var b=0;b<24;b++){
+    var x = 26 + b*49;
+    var y = 16 + Math.sin(b*1.35)*11 + (b%3)*3;
+    var c = document.createElementNS(NS,"circle");
+    c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r","5.5");
+    c.setAttribute("fill",colors[b%colors.length]);
+    c.setAttribute("class","bulb");
+    c.style.animationDelay = (b*0.17)+"s";
+    var halo = document.createElementNS(NS,"circle");
+    halo.setAttribute("cx",x); halo.setAttribute("cy",y); halo.setAttribute("r","13");
+    halo.setAttribute("fill",colors[b%colors.length]); halo.setAttribute("opacity","0.16");
+    bulbs.appendChild(halo); bulbs.appendChild(c);
+  }
+
+  /* ---------- Feux d’artifice légers (canvas) ---------- */
+  var canvas = document.getElementById("sky");
+  var ctx = canvas.getContext("2d");
+  var particles = [], rafId = null;
+  function sizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  function burst(x,y){
+    if(reduced) return;
+    var palette = ["#f5d67b","#e9b949","#ffffff","#5aa7e8","#e2574c","#57c785"];
+    var color = palette[Math.floor(Math.random()*palette.length)];
+    var n = 46;
+    for(var k=0;k<n;k++){
+      var angle = (Math.PI*2*k)/n + Math.random()*0.12;
+      var speed = 1.6 + Math.random()*3.4;
+      particles.push({
+        x:x, y:y,
+        vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
+        life:1, decay:0.008 + Math.random()*0.01,
+        color: Math.random()<0.3 ? palette[Math.floor(Math.random()*palette.length)] : color,
+        r:1.4 + Math.random()*1.8
+      });
+    }
+    if(!rafId) tick();
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles = particles.filter(function(p){ return p.life > 0; });
+    particles.forEach(function(p){
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.035; p.vx *= 0.99; p.vy *= 0.99;
+      p.life -= p.decay;
+      ctx.globalAlpha = Math.max(p.life,0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if(particles.length){
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+  function celebrate(times){
+    if(reduced) return;
+    for(var t=0;t<times;t++){
+      (function(delay){
+        setTimeout(function(){
+          burst(
+            canvas.width*(0.18+Math.random()*0.64),
+            canvas.height*(0.14+Math.random()*0.34)
+          );
+        }, delay);
+      })(t*420);
+    }
+  }
+
+  /* ---------- Ouverture du cadeau ---------- */
+  var gift = document.getElementById("gift");
+  var openBtn = document.getElementById("openBtn");
+  var cardScene = document.getElementById("cardScene");
+  var opened = false;
+
+  function openGift(){
+    if(opened) return;
+    opened = true;
+    gift.classList.add("open");
+    gift.setAttribute("aria-label","Cadeau ouvert");
+    openBtn.textContent = "Joyeuses fêtes !";
+    celebrate(5);
+    setTimeout(function(){
+      cardScene.classList.add("shown");
+      cardScene.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+    }, reduced ? 60 : 850);
+  }
+  gift.addEventListener("click", openGift);
+  openBtn.addEventListener("click", openGift);
+
+  document.getElementById("replayBtn").addEventListener("click", function(){
+    opened = false;
+    gift.classList.remove("open");
+    gift.setAttribute("aria-label","Ouvrir le cadeau");
+    openBtn.textContent = "Ouvrir mon cadeau";
+    cardScene.classList.remove("shown");
+    document.getElementById("hero").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  });
+
+  /* ---------- Compte à rebours vers le 1er janvier 2027 (Cotonou) ---------- */
+  /* Africa/Porto-Novo = UTC+1 toute l’année : minuit à Cotonou = 23h00 UTC le 31 décembre. */
+  var target = Date.UTC(2026,11,31,23,0,0);
+  var elD=document.getElementById("cdDays"), elH=document.getElementById("cdHours"),
+      elM=document.getElementById("cdMins"), elS=document.getElementById("cdSecs");
+  var celebratedNewYear = false;
+  function pad(n){ return (n<10?"0":"")+n; }
+  function updateCountdown(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      elD.textContent="0"; elH.textContent="00"; elM.textContent="00"; elS.textContent="00";
+      document.getElementById("countLabel").style.display="none";
+      document.getElementById("countDone").style.display="block";
+      if(!celebratedNewYear && opened){ celebratedNewYear = true; celebrate(6); }
+      return;
+    }
+    var s = Math.floor(diff/1000);
+    elD.textContent = Math.floor(s/86400);
+    elH.textContent = pad(Math.floor(s%86400/3600));
+    elM.textContent = pad(Math.floor(s%3600/60));
+    elS.textContent = pad(s%60);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ---------- Bouton WhatsApp (texte prérempli poli) ---------- */
+  var waText = "Bonjour CA Technology, merci beaucoup pour vos vœux de Noël et de Nouvel An. "
+    + "Je vous souhaite également de joyeuses fêtes de fin d’année et une très belle année 2027.";
+  document.getElementById("waBtn").href =
+    "https://wa.me/2290167463864?text=" + encodeURIComponent(waText);
+
+  /* ---------- Panneau de personnalisation ---------- */
+  /* Le lien personnalisé est construit automatiquement à partir de
+     l’adresse actuelle de la page publiée. Le champ manuel ci-dessous
+     n’apparaît qu’en repli, si cette adresse est manifestement interne
+     ou non partageable (fichier local, localhost, réseau privé…). */
+  var nameInput = document.getElementById("nameInput");
+  var baseInput = document.getElementById("baseInput");
+  var baseFallback = document.getElementById("baseFallback");
+  var suffixBox = document.getElementById("suffixBox");
+  var suffixText = document.getElementById("suffixText");
+  var suffixHelp = document.getElementById("suffixHelp");
+  var copiedMsg = document.getElementById("copiedMsg");
+  var currentSuffix = "";
+  var currentLink = "";
+
+  function isShareableUrl(u){
+    if(!u || (u.protocol !== "http:" && u.protocol !== "https:")) return false;
+    var host = (u.hostname || "").toLowerCase();
+    if(!host || host === "localhost" || host.slice(-6) === ".local") return false;
+    if(host.indexOf(".") === -1) return false; /* nom d’hôte interne, sans domaine */
+    if(/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host)) return false;
+    var m = host.match(/^172\.(\d{1,3})\./);
+    if(m && +m[1] >= 16 && +m[1] <= 31) return false;
+    if(host.indexOf(":") !== -1 && (host === "::1" || /^f[de]/.test(host))) return false; /* IPv6 locale */
+    if(/(^|\.)(internal|gateway|sandbox|preview|audit|local)(\.|$)/.test(host)) return false;
+    if(u.pathname.indexOf("/spaces/v2/") !== -1) return false;
+    return true;
+  }
+  function currentPageUrl(){
+    try{ return new URL(window.location.href); }catch(e){ return null; }
+  }
+  var pageUrl = currentPageUrl();
+  var autoBase = isShareableUrl(pageUrl) ? pageUrl : null;
+  if(!autoBase) baseFallback.classList.add("shown");
+
+  function buildLink(name){
+    var base = null;
+    var manual = baseInput.value.trim();
+    if(manual){
+      try{
+        var mu = new URL(manual);
+        if(isShareableUrl(mu)) base = mu;
+      }catch(e){ base = null; }
+    }
+    if(!base) base = autoBase;
+    if(!base) return "";
+    var u = new URL(base.href);
+    u.hash = "";
+    u.searchParams.delete("pour");
+    u.searchParams.delete("prenom");
+    u.searchParams.delete("nom");
+    u.searchParams.set("pour", name);
+    return u.href;
+  }
+
+  function generate(silent){
+    var name = cleanName(nameInput.value);
+    if(!name){
+      suffixBox.classList.remove("shown");
+      copiedMsg.textContent = "";
+      currentLink = ""; currentSuffix = "";
+      if(!silent) nameInput.focus();
+      return "";
+    }
+    currentSuffix = "?pour=" + encodeURIComponent(name);
+    currentLink = buildLink(name);
+    if(currentLink){
+      suffixText.textContent = currentLink;
+      suffixHelp.textContent = "Voici le lien personnalisé complet pour " + name + ", prêt à copier ou à partager.";
+    } else {
+      suffixText.textContent = currentSuffix;
+      suffixHelp.textContent = "Collez le lien public de la page ci-dessous pour obtenir le lien complet. "
+        + "Sinon, ajoutez ce texte juste après votre lien, sans espace.";
+    }
+    suffixBox.classList.add("shown");
+    if(!silent) copiedMsg.textContent = "";
+    return name;
+  }
+  document.getElementById("genBtn").addEventListener("click", function(){ generate(false); });
+  /* Génération automatique dès la saisie du prénom */
+  nameInput.addEventListener("input", function(){ generate(true); });
+  baseInput.addEventListener("input", function(){
+    if(cleanName(nameInput.value)) generate(true);
+  });
+  nameInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); generate(false); }
+  });
+  document.getElementById("previewBtn").addEventListener("click", function(){
+    var name = generate();
+    if(!name) return;
+    applyName(name);
+    document.getElementById("hero").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  });
+
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); copiedMsg.textContent = doneMsg; }
+      catch(e){ copiedMsg.textContent = "Copie impossible ici : sélectionnez le texte ci-dessus pour le copier."; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        copiedMsg.textContent = doneMsg;
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(!generate()) return;
+    if(currentLink){
+      copyText(currentLink, "Lien personnalisé copié ! Il est prêt à être envoyé.");
+    } else {
+      copyText(currentSuffix, "Copié ! Collez-le juste après votre lien, sans espace.");
+    }
+  });
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var name = generate();
+    if(!name) return;
+    var text = "Bonjour " + name + ", CA Technology vous a préparé un petit cadeau de fin d’année. "
+      + "Joyeux Noël et belle année 2027 !";
+    if(navigator.share && currentLink){
+      navigator.share({title:"Vœux CA Technology", text:text, url:currentLink}).catch(function(){});
+    } else if(currentLink){
+      copyText(text + " " + currentLink, "Partage direct indisponible ici : le message avec le lien a été copié.");
+    } else {
+      copiedMsg.textContent = "Collez le lien public de la page ci-dessous, puis réessayez.";
+      baseInput.focus();
+    }
+  });
+  document.getElementById("copyMsgBtn").addEventListener("click", function(){
+    var name = generate();
+    if(!name) return;
+    var linkPart = currentLink || ("[collez votre lien ici]" + currentSuffix);
+    var msg = "Bonjour " + name + ", CA Technology vous a préparé un petit cadeau de fin d’année. "
+      + "Ouvrez-le ici : " + linkPart
+      + " — Joyeux Noël et belle année 2027 !";
+    copyText(msg, currentLink
+      ? "Message copié, avec le lien personnalisé. Il est prêt à être envoyé."
+      : "Message copié ! Remplacez [collez votre lien ici] par le lien de la page avant de l’envoyer.");
+  });
+})();
+</script>
+</body>
+</html>

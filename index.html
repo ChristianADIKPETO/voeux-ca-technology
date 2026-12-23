@@ -269,7 +269,7 @@
     color:var(--ink-soft);font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
   .not-me[hidden]{display:none}
   /* Photo du visiteur à côté du logo, en tête de la carte */
-  .visitor-row{display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:22px}
+  .visitor-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px;margin-bottom:22px}
   .visitor-row[hidden]{display:none}
   .visitor-row .logo-plate{padding:8px 14px 5px}
   .visitor-row .logo-plate img{width:min(140px,38vw)}
@@ -279,6 +279,20 @@
     box-shadow:0 12px 28px rgba(0,0,0,.45)}
   .visitor-medallion img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:3px solid #fff8e8}
   .visitor-medallion figcaption{margin-top:6px;font-size:.95rem;font-weight:800;color:var(--gold-soft)}
+
+  .sender-credit{text-align:center;color:var(--ink-soft);font-size:.88rem;margin:34px 20px 0;position:relative;z-index:2}
+  .sender-credit[hidden]{display:none}
+  .sender-signature{font-family:"Great Vibes",cursive;font-size:2.6rem;line-height:1.1;color:var(--gold-soft);margin:0 0 14px}
+  .sender-signature[hidden]{display:none}
+  .create-gift{margin-bottom:26px;padding-bottom:24px;border-bottom:1px solid rgba(207,214,234,.25)}
+  .create-gift h3{font-size:1.05rem;margin:0;font-family:"Playfair Display",Georgia,serif}
+  .create-gift input[type="text"]{width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:1px solid rgba(207,214,234,.45);background:rgba(7,13,31,.6);color:#fff;padding:12px 14px;font-size:1rem}
+  .create-gift .photo-check{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;font-weight:600}
+  .create-gift .photo-check[hidden]{display:none}
+  .create-gift .photo-check input{width:auto;accent-color:var(--gold);transform:scale(1.25)}
+  .create-gift code{display:block;margin-top:14px;background:rgba(7,13,31,.65);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.98rem;color:var(--gold-soft);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .create-gift .wa-share{display:inline-flex;align-items:center;text-decoration:none}
+  .create-gift .create-feedback{color:#7fe3ae;font-weight:800;font-size:.92rem;min-height:1.2em;margin-top:10px}
 
   /* Silhouette Cotonou : palmiers et toits, en bas de page */
   .skyline{position:relative;z-index:2;margin-top:48px;pointer-events:none}
@@ -318,7 +332,7 @@
     <div class="welcome-card">
       <div class="welcome-gift" aria-hidden="true">🎁</div>
       <h2 id="welcomeTitle">CA Technology vous a préparé un cadeau 🎁</h2>
-      <p>Avant de l'ouvrir, dites-nous : <strong>comment vous appelez-vous&nbsp;?</strong> Votre prénom restera sur votre téléphone, juste pour personnaliser votre carte.</p>
+      <p id="welcomeIntro">Avant de l'ouvrir, dites-nous : <strong>comment vous appelez-vous&nbsp;?</strong> Votre prénom restera sur votre téléphone, juste pour personnaliser votre carte.</p>
       <form id="welcomeForm" novalidate>
     <label for="visitorName">Votre prénom</label>
     <input id="visitorName" type="text" maxlength="30" placeholder="Ex. : Awa" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" />
@@ -357,6 +371,7 @@
     <button class="open-btn" id="openBtn" type="button">Ouvrir mon cadeau</button>
     <p class="tap-hint">Appuyez sur le cadeau pour le déballer</p>
     <a class="personalize-link" href="#personnaliser">Personnaliser pour un contact</a>
+    <div><button class="not-me" id="createGiftBtnTop" type="button">🎁 Créer mon cadeau à partager</button></div>
     <button class="not-me" id="notMeBtn" type="button" hidden>Ce n’est pas moi, changer de prénom</button>
   </section>
 
@@ -365,7 +380,11 @@
     <section class="panel noel" aria-label="Vœux de Noël">
       <div class="visitor-row" id="visitorPhotoBox" hidden>
         <div class="logo-plate"><img src="logo.webp" alt="Logo CA Technology" /></div>
-        <figure class="visitor-medallion">
+        <figure class="visitor-medallion" id="senderPhotoBox" hidden>
+          <div class="ring"><img id="senderPhoto" alt="" width="104" height="104" referrerpolicy="no-referrer" /></div>
+          <figcaption id="senderPhotoName"></figcaption>
+        </figure>
+        <figure class="visitor-medallion" id="visitorMedallion">
           <div class="ring"><img id="visitorPhoto" alt="" width="104" height="104" referrerpolicy="no-referrer" /></div>
           <figcaption id="visitorPhotoName"></figcaption>
         </figure>
@@ -393,6 +412,7 @@
     </section>
 
     <section class="signature" aria-label="Signature CA Technology">
+      <p class="sender-signature" id="senderSignature" hidden></p>
       <div class="logo-plate">
         <img src="logo.webp" alt="Logo CA Technology" />
       </div>
@@ -404,6 +424,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.81.82-3-.2-.31a8.08 8.08 0 0 1-1.24-4.31c0-4.47 3.64-8.1 8.12-8.1 4.47 0 8.1 3.63 8.1 8.1 0 4.48-3.63 8.12-8.1 8.12zm4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.01-.37.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.65 4.2 3.71.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
           Répondre à CA Technology sur WhatsApp
         </a>
+        <button class="mini-btn" id="createGiftBtn" type="button">🎁 Créer mon cadeau à partager</button>
         <button class="replay-btn" id="replayBtn" type="button">Revoir le cadeau</button>
       </div>
     </section>
@@ -411,6 +432,23 @@
 
   <!-- Personnalisation du lien -->
   <section class="personalize" id="personnaliser" aria-label="Personnaliser pour un contact">
+    <div class="create-gift" id="createGift">
+      <h3>🎁 Créer mon cadeau à partager</h3>
+      <p>À votre tour d’offrir ce cadeau : votre lien personnel affichera votre prénom comme expéditeur, par exemple « Prince vous a préparé un cadeau ».</p>
+      <label for="createName">Votre prénom</label>
+      <input id="createName" type="text" maxlength="30" placeholder="Ex. : Prince" autocomplete="given-name" autocapitalize="words" />
+      <label class="photo-check" id="createPhotoRow" hidden>
+        <input id="createPhotoCheck" type="checkbox" checked />
+        <span>Ajouter ma photo au lien</span>
+      </label>
+      <code id="createLink">?de=VotrePrénom</code>
+      <div class="row">
+        <a class="mini-btn wa-share" id="createWhatsApp" href="https://wa.me/?text=" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+        <button class="ghost-btn" id="createCopyBtn" type="button">Copier le lien</button>
+        <button class="ghost-btn" id="createShareBtn" type="button" hidden>Partager…</button>
+      </div>
+      <p class="create-feedback" id="createFeedback" role="status" aria-live="polite"></p>
+    </div>
     <h2>Personnaliser pour un contact</h2>
     <p>Écrivez le prénom de la personne : le lien personnalisé complet se génère automatiquement, prêt à copier ou à partager. La page s’ouvrira avec son prénom, comme un cadeau préparé spécialement pour elle.</p>
     <label for="nameInput">Prénom du contact</label>
@@ -488,6 +526,7 @@
     </g>
   </svg>
 </div>
+<p class="sender-credit" id="senderCredit" hidden>Carte créée avec CA Technology — Togbin-Daho, Cotonou</p>
 <p class="skyline-caption">De Togbin-Daho à toute la ville de Cotonou, joyeuses fêtes de fin d’année.</p>
 <div style="height:26px"></div>
 
@@ -499,32 +538,83 @@
   /* ---------- Prénom personnalisé (?pour=Prénom) ---------- */
   function cleanName(raw){
     if(!raw) return "";
-    var s = String(raw).replace(/[<>"'`\\\/]/g," ").replace(/\s+/g," ").trim();
+    var s = String(raw).replace(/[<>&"'`\\\/]/g," ").replace(/\s+/g," ").trim();
     if(s.length > 40) s = s.slice(0,40).trim();
     return s;
   }
   var params = new URLSearchParams(window.location.search);
   var firstName = cleanName(params.get("pour") || params.get("prenom") || params.get("nom") || "");
 
+  /* ---------- expéditeur (?de=Prénom&photo=URL) ---------- */
+  function validPhotoUrl(raw){
+    if(!raw || String(raw).length > 2048) return "";
+    try{
+      var u = new URL(String(raw).trim());
+      if(u.protocol !== "https:" || !u.hostname || u.username || u.password) return "";
+      return u.href;
+    }catch(e){ return ""; }
+  }
+  var DEFAULT_SENDER = "CA Technology";
+  var senderName = cleanVisitorName(params.get("de") || "");
+  var senderPhoto = validPhotoUrl(params.get("photo") || "");
+  var isCustomSender = !!senderName && senderName.toLocaleLowerCase("fr") !== DEFAULT_SENDER.toLocaleLowerCase("fr");
+  if(!isCustomSender){ senderName = DEFAULT_SENDER; senderPhoto = ""; }
+  function applySender(){
+    document.getElementById("welcomeTitle").textContent = senderName + " vous a préparé un cadeau 🎁";
+    if(isCustomSender){
+      document.getElementById("welcomeIntro").textContent = "Avant de l’ouvrir, dites-moi : comment vous appelez-vous ? Votre prénom restera sur votre téléphone, juste pour personnaliser votre carte.";
+    }
+    var sig = document.getElementById("senderSignature");
+    sig.textContent = isCustomSender ? senderName : "";
+    sig.hidden = !isCustomSender;
+    document.getElementById("senderCredit").hidden = !isCustomSender;
+    var box = document.getElementById("senderPhotoBox");
+    var img = document.getElementById("senderPhoto");
+    if(isCustomSender && senderPhoto){
+      img.onerror = function(){ box.hidden = true; updateMedallionRow(); };
+      img.src = senderPhoto;
+      img.alt = "Photo de " + senderName;
+      document.getElementById("senderPhotoName").textContent = senderName;
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+      img.removeAttribute("src");
+    }
+    updateMedallionRow();
+  }
+  function updateMedallionRow(){
+    var row = document.getElementById("visitorPhotoBox");
+    var senderBox = document.getElementById("senderPhotoBox");
+    var visitorBox = document.getElementById("visitorMedallion");
+    if(row) row.hidden = !((senderBox && !senderBox.hidden) || (visitorBox && !visitorBox.hidden));
+  }
+
   var greeting = document.getElementById("greeting");
   var noelFrom = document.getElementById("noelFrom");
   function applyName(name){
     greeting.textContent = "";
-    greeting.appendChild(document.createTextNode("CA Technology vous a préparé un cadeau"));
+    greeting.appendChild(document.createTextNode(senderName + " vous a préparé un cadeau"));
     if(name){
       greeting.appendChild(document.createTextNode(", "));
       var span = document.createElement("span");
       span.className = "name";
       span.textContent = name;
       greeting.appendChild(span);
-      noelFrom.textContent = "pour " + name + ", de la part de toute l’équipe CA Technology";
+      noelFrom.textContent = isCustomSender
+        ? "pour " + name + ", de la part de " + senderName
+        : "pour " + name + ", de la part de toute l’équipe CA Technology";
     } else {
-      noelFrom.textContent = "de la part de toute l’équipe CA Technology";
+      noelFrom.textContent = isCustomSender
+        ? "de la part de " + senderName
+        : "de la part de toute l’équipe CA Technology";
     }
     document.title = name
-      ? "Un cadeau pour " + name + " — Vœux CA Technology"
-      : "Vœux CA Technology — Joyeux Noël & Bonne année 2027";
+      ? "Un cadeau pour " + name + " — Vœux de " + senderName
+      : (isCustomSender
+          ? "Vœux de " + senderName + " — Joyeux Noël & Bonne année 2027"
+          : "Vœux CA Technology — Joyeux Noël & Bonne année 2027");
   }
+  applySender();
   applyName(firstName);
 
   /* ---------- accueil du visiteur : prénom manuel + Google (option) ---------- */
@@ -565,22 +655,29 @@
     try { window.localStorage.removeItem(VISITOR_KEY); } catch (err) {}
   }
   function showVisitorPhoto(name, photo) {
-    if (!visitorPhotoBox) return;
-    if (photo && /^https:\/\//.test(photo)) {
-      visitorPhoto.onerror = function () { visitorPhotoBox.hidden = true; };
-      visitorPhoto.src = photo;
+    var box = document.getElementById("visitorMedallion");
+    if (!box) return;
+    var valid = validPhotoUrl(photo || "");
+    if (valid) {
+      visitorPhoto.onerror = function () { box.hidden = true; updateMedallionRow(); };
+      visitorPhoto.src = valid;
       visitorPhoto.alt = "Photo de " + name;
       if (visitorPhotoName) visitorPhotoName.textContent = name;
-      visitorPhotoBox.hidden = false;
+      box.hidden = false;
     } else {
-      visitorPhotoBox.hidden = true;
+      box.hidden = true;
       visitorPhoto.removeAttribute("src");
     }
+    updateMedallionRow();
   }
   function finishWelcome(name, photo) {
     applyName(name);
     showVisitorPhoto(name, photo);
     notMeBtn.hidden = !name;
+    var createNameEl = document.getElementById("createName");
+    if (createNameEl) createNameEl.value = name || "";
+    try { refreshCreateLink(); } catch (err) {}
+    try { if (cleanName(nameInput.value)) generate(true); } catch (err) {}
     welcome.classList.remove("show");
     document.body.style.overflow = "";
     setTimeout(function () { welcome.hidden = true; }, 460);
@@ -616,6 +713,9 @@
     showVisitorPhoto("", "");
     notMeBtn.hidden = true;
     visitorInput.value = "";
+    var cn2 = document.getElementById("createName");
+    if (cn2) cn2.value = "";
+    try { refreshCreateLink(); } catch (err) {}
     welcomeError.textContent = "";
     window.scrollTo({ top: 0, behavior: "auto" });
     openWelcome();
@@ -877,7 +977,15 @@
   var autoBase = isShareableUrl(pageUrl) ? pageUrl : null;
   if(!autoBase) baseFallback.classList.add("shown");
 
-  function buildLink(name){
+  function effectiveSender(){
+    if(isCustomSender) return { name: senderName, photo: senderPhoto };
+    var stored = loadVisitor();
+    if(stored && stored.name && stored.name.toLocaleLowerCase("fr") !== DEFAULT_SENDER.toLocaleLowerCase("fr")){
+      return { name: stored.name, photo: validPhotoUrl(stored.photo || "") };
+    }
+    return null;
+  }
+  function buildUrlWith(pairs){
     var base = null;
     var manual = baseInput.value.trim();
     if(manual){
@@ -890,11 +998,34 @@
     if(!base) return "";
     var u = new URL(base.href);
     u.hash = "";
-    u.searchParams.delete("pour");
-    u.searchParams.delete("prenom");
-    u.searchParams.delete("nom");
-    u.searchParams.set("pour", name);
+    ["pour","prenom","nom","de","photo"].forEach(function(k){ u.searchParams.delete(k); });
+    pairs.forEach(function(pair){ if(pair[1]) u.searchParams.set(pair[0], pair[1]); });
     return u.href;
+  }
+  function buildLink(name){
+    var sender = effectiveSender();
+    var pairs = [];
+    if(sender) pairs.push(["de", sender.name]);
+    pairs.push(["pour", name]);
+    if(sender && sender.photo) pairs.push(["photo", sender.photo]);
+    return buildUrlWith(pairs);
+  }
+  function buildSenderLink(name, photo){
+    var pairs = [["de", name || "VotrePrénom"]];
+    var valid = validPhotoUrl(photo || "");
+    if(name && valid) pairs.push(["photo", valid]);
+    var full = buildUrlWith(pairs);
+    if(full) return full;
+    var suffix = "?de=" + encodeURIComponent(name || "VotrePrénom");
+    if(name && valid) suffix += "&photo=" + encodeURIComponent(valid);
+    return suffix;
+  }
+  function contactSuffix(name){
+    var sender = effectiveSender();
+    if(!sender) return "?pour=" + encodeURIComponent(name);
+    var suffix = "?de=" + encodeURIComponent(sender.name) + "&pour=" + encodeURIComponent(name);
+    if(sender.photo) suffix += "&photo=" + encodeURIComponent(sender.photo);
+    return suffix;
   }
 
   function generate(silent){
@@ -906,7 +1037,7 @@
       if(!silent) nameInput.focus();
       return "";
     }
-    currentSuffix = "?pour=" + encodeURIComponent(name);
+    currentSuffix = contactSuffix(name);
     currentLink = buildLink(name);
     if(currentLink){
       suffixText.textContent = currentLink;
@@ -936,20 +1067,21 @@
     document.getElementById("hero").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
   });
 
-  function copyText(text, doneMsg){
+  function copyText(text, doneMsg, target){
+    var out = target || copiedMsg;
     function fallback(){
       var ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try{ document.execCommand("copy"); copiedMsg.textContent = doneMsg; }
-      catch(e){ copiedMsg.textContent = "Copie impossible ici : sélectionnez le texte ci-dessus pour le copier."; }
+      try{ document.execCommand("copy"); out.textContent = doneMsg; }
+      catch(e){ out.textContent = "Copie impossible ici : sélectionnez le texte ci-dessus pour le copier."; }
       document.body.removeChild(ta);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){
-        copiedMsg.textContent = doneMsg;
+        out.textContent = doneMsg;
       }, fallback);
     } else {
       fallback();
@@ -966,10 +1098,10 @@
   document.getElementById("shareBtn").addEventListener("click", function(){
     var name = generate();
     if(!name) return;
-    var text = "Bonjour " + name + ", CA Technology vous a préparé un petit cadeau de fin d’année. "
+    var text = "Bonjour " + name + ", " + (effectiveSender() ? effectiveSender().name : senderName) + " vous a préparé un petit cadeau de fin d’année. "
       + "Joyeux Noël et belle année 2027 !";
     if(navigator.share && currentLink){
-      navigator.share({title:"Vœux CA Technology", text:text, url:currentLink}).catch(function(){});
+      navigator.share({title:"Vœux de " + (effectiveSender() ? effectiveSender().name : senderName), text:text, url:currentLink}).catch(function(){});
     } else if(currentLink){
       copyText(text + " " + currentLink, "Partage direct indisponible ici : le message avec le lien a été copié.");
     } else {
@@ -981,13 +1113,81 @@
     var name = generate();
     if(!name) return;
     var linkPart = currentLink || ("[collez votre lien ici]" + currentSuffix);
-    var msg = "Bonjour " + name + ", CA Technology vous a préparé un petit cadeau de fin d’année. "
+    var msg = "Bonjour " + name + ", " + (effectiveSender() ? effectiveSender().name : senderName) + " vous a préparé un petit cadeau de fin d’année. "
       + "Ouvrez-le ici : " + linkPart
       + " — Joyeux Noël et belle année 2027 !";
     copyText(msg, currentLink
       ? "Message copié, avec le lien personnalisé. Il est prêt à être envoyé."
       : "Message copié ! Remplacez [collez votre lien ici] par le lien de la page avant de l’envoyer.");
   });
+
+  /* ---------- créer mon cadeau à partager ---------- */
+  var createNameInput = document.getElementById("createName");
+  var createPhotoRow = document.getElementById("createPhotoRow");
+  var createPhotoCheck = document.getElementById("createPhotoCheck");
+  var createLinkEl = document.getElementById("createLink");
+  var createWhatsApp = document.getElementById("createWhatsApp");
+  var createFeedback = document.getElementById("createFeedback");
+  var createShareBtn = document.getElementById("createShareBtn");
+  function storedPhotoFor(name){
+    var stored = loadVisitor();
+    if(stored && stored.name === name) return validPhotoUrl(stored.photo || "");
+    return "";
+  }
+  function refreshCreateLink(){
+    var name = cleanVisitorName(createNameInput.value);
+    var photo = name ? storedPhotoFor(name) : "";
+    createPhotoRow.hidden = !photo;
+    var link = buildSenderLink(name, photo && createPhotoCheck.checked ? photo : "");
+    createLinkEl.textContent = link;
+    createWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent("Je vous ai préparé un cadeau 🎁 Ouvrez-le : " + link);
+    createShareBtn.hidden = !(navigator.share && link.indexOf("http") === 0);
+    return { name: name, link: link };
+  }
+  function prefillCreate(){
+    var stored = loadVisitor();
+    if(stored && stored.name && !createNameInput.value) createNameInput.value = stored.name;
+    refreshCreateLink();
+  }
+  function openCreatePanel(){
+    prefillCreate();
+    document.getElementById("createGift").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+    if(!cleanVisitorName(createNameInput.value)){
+      setTimeout(function(){ createNameInput.focus({preventScroll:true}); }, reduced ? 0 : 450);
+    }
+  }
+  document.getElementById("createGiftBtn").addEventListener("click", openCreatePanel);
+  document.getElementById("createGiftBtnTop").addEventListener("click", openCreatePanel);
+  createNameInput.addEventListener("input", function(){ createFeedback.textContent = ""; refreshCreateLink(); });
+  createPhotoCheck.addEventListener("change", refreshCreateLink);
+  baseInput.addEventListener("input", refreshCreateLink);
+  function requireCreateName(){
+    var r = refreshCreateLink();
+    if(!r.name){
+      createFeedback.textContent = "Écrivez d’abord votre prénom 🙂";
+      createNameInput.focus();
+      return null;
+    }
+    return r;
+  }
+  createWhatsApp.addEventListener("click", function(e){
+    if(!requireCreateName()) e.preventDefault();
+  });
+  document.getElementById("createCopyBtn").addEventListener("click", function(){
+    var r = requireCreateName();
+    if(!r) return;
+    copyText(r.link, "Lien copié !", createFeedback);
+  });
+  createShareBtn.addEventListener("click", function(){
+    var r = requireCreateName();
+    if(!r) return;
+    navigator.share({
+      title: "Vœux de " + r.name,
+      text: "Je vous ai préparé un cadeau 🎁 Ouvrez-le :",
+      url: r.link
+    }).catch(function(){ /* partage annulé */ });
+  });
+  prefillCreate();
 })();
 </script>
 </body>
